@@ -1,0 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(145deg, #0f0c29, #1a1a3e, #24243e);
+  color: #eee;
+  height: 100vh;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ===== Title Bar ===== */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 12px;
+  -webkit-app-region: drag;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.titlebar-title {
+  font-size: 12px;
+  color: #666;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.titlebar-controls {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #aaa;
+}
+
+.titlebar-btn.close:hover {
+  background: #e94560;
+  color: #fff;
+}
+
+/* ===== Container ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px 20px;
+}
+
+/* ===== Phase Title ===== */
+.phase-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #e94560;
+  margin-bottom: 2px;
+  transition: color 0.4s;
+}
+
+.phase-title.break {
+  color: #00d2d3;
+}
+
+.round-info {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* ===== Timer Ring ===== */
+.timer-ring-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 8px;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e94560;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease, stroke 0.4s;
+  filter: drop-shadow(0 0 8px rgba(233, 69, 96, 0.4));
+}
+
+.ring-progress.break {
+  stroke: #00d2d3;
+  filter: drop-shadow(0 0 8px rgba(0, 210, 211, 0.4));
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 52px;
+  font-weight: 700;
+  color: #e94560;
+  letter-spacing: 2px;
+  transition: color 0.4s;
+}
+
+.timer-display.break {
+  color: #00d2d3;
+}
+
+/* ===== Phase Hint ===== */
+.phase-hint {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 24px;
+  height: 18px;
+}
+
+/* ===== Buttons ===== */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.btn {
+  padding: 10px 32px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ff6b81;
+  box-shadow: 0 4px 24px rgba(233, 69, 96, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #aaa;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ddd;
+}
+
+.btn-skip {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.btn-skip:hover {
+  color: #999;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ===== Dots ===== */
+.dots {
+  display: flex;
+  gap: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.3s;
+}
+
+.dot.done {
+  background: #e94560;
+  box-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+}
+
+.dot.active {
+  background: #e94560;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
